@@ -57,3 +57,27 @@ With global pruning every step it gets the highest sign accuracy of any method, 
 filter, which means it is overconfident (larger gap to the exact posterior than a 64-particle BPF).
 This is a limitation worth stating: EviTrack's advantage is in the rare-disambiguation regime of the
 double well, not on a benchmark where the sign is re-decided constantly.
+
+### Ablation: global-pruning interval G and beam size K (round 4)
+
+Gap to the exact filter's sign probability (lower is better), 5 seeds:
+
+| Setting | standard noise | low noise |
+|---|---|---|
+| K=128, G=1 | 0.135 | 0.048 |
+| K=128, G=2 | 0.189 | 0.074 |
+| K=128, G=5 | 0.243 | 0.113 |
+| K=128, G=10 | 0.273 | 0.139 |
+| K=128, G=20 | 0.296 | 0.158 |
+| K=128, default | 0.319 | 0.179 |
+| K=8, G=1 | 0.187 | 0.121 |
+| K=32, G=1 | 0.149 | 0.068 |
+| K=512, G=1 | 0.125 | 0.040 |
+| BPF, 64 particles | 0.070 | 0.038 |
+| BPF, 1024 particles | 0.015 | 0.008 |
+
+The gap shrinks steadily as global pruning gets more frequent and as the beam grows. At low noise,
+EviTrack with K=512 and G=1 is close to a 64-particle BPF (0.040 vs 0.038). At standard noise it stays
+about twice as far from the exact posterior as BPF-64. Note that BA above the exact filter's
+(0.758 vs 0.749 for K=512, G=1) is a sign of overconfidence, not better inference: BA rewards putting
+all mass on the more likely sign, which the exact posterior does not do.

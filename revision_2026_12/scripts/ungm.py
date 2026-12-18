@@ -103,6 +103,9 @@ SUITE.update({"RandomBeam-K128": dict(kind="evitrack", K=128, C=2, score="J", lo
               "EviTrack-J-K128-G5": dict(kind="evitrack", K=128, C=2, G=5, score="J"),
               "EviTrack-J-K128-G1": dict(kind="evitrack", K=128, C=2, G=1, score="J"),
               "EviTrack-J-K128-C8": dict(kind="evitrack", K=128, C=8, score="J"), "ResampleMove-N256": dict(kind="rm", N=256, L=10, n_moves=2)})
+# round-4 ablation: beam size under global pruning every step, and pruning interval at K=128
+SUITE.update({f"EviTrack-J-K{k}-G1": dict(kind="evitrack", K=k, C=2, G=1, score="J") for k in (8, 32, 512)})
+SUITE.update({f"EviTrack-J-K128-G{g}": dict(kind="evitrack", K=128, C=2, G=g, score="J") for g in (2, 10, 20)})
 
 
 def cmd_data(a):
