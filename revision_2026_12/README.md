@@ -28,3 +28,32 @@ Under weak coupling factorised EviTrack stays best. At J = 0.01 the factorised
 gain disappears and joint EviTrack is the best joint method at equal cost.
 EviTrack beats SIS at every matched budget; all methods remain well below the
 reference. Full tables: `results/r3_coupled/*/summary.json`.
+
+## Growth model benchmark, UNGM (round 4, `scripts/ungm.py`)
+
+The standard bimodal particle-filter benchmark: x_t = x/2 + 25x/(1+x^2) + 8cos(1.2t) + v,
+y_t = x^2/20 + w, w ~ N(0,1), x_0 ~ N(0,5). y only sees x^2, so the sign of x is ambiguous at every
+step. Reference = exact grid filter. 200 trajectories of length 100, 5 seeds. BA = posterior mass on
+the true sign (averaged over steps); |P-ref| = mean gap to the exact filter's sign probability.
+
+Standard noise (v ~ N(0,10)); exact filter BA 0.749:
+
+| Method | particles | BA | gap to exact |
+|---|---|---|---|
+| BPF | 1024 | 0.749 | 0.015 |
+| BPF | 64 | 0.739 | 0.070 |
+| EviTrack-J, global pruning every step (G=1) | 128 | 0.756 | 0.135 |
+| Beam search (EviTrack G=1) | 32 | 0.752 | 0.149 |
+| EviTrack-J (default, no global pruning) | 128 | 0.666 | 0.319 |
+| SIS | 1024 | 0.660 | 0.321 |
+| EviTrack-J (default) | 32 | 0.645 | 0.343 |
+
+Low noise (v ~ N(0,1)); exact BA 0.858: BPF-1024 0.858 (gap 0.008), EviTrack-J-K128-G1 0.868
+(gap 0.048), default EviTrack-J-K128 0.809 (gap 0.179), SIS-1024 0.804.
+
+On UNGM the default EviTrack behaves like SIS: without resampling or frequent global pruning its
+hypotheses lose one of the two signs (both signs alive on ambiguous steps: 26% vs 82 to 90% for BPF).
+With global pruning every step it gets the highest sign accuracy of any method, above the exact
+filter, which means it is overconfident (larger gap to the exact posterior than a 64-particle BPF).
+This is a limitation worth stating: EviTrack's advantage is in the rare-disambiguation regime of the
+double well, not on a benchmark where the sign is re-decided constantly.
