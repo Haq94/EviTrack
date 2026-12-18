@@ -1,0 +1,10 @@
+{
+  "T": 100,
+  "B": 200,
+  "data_seed": 0,
+  "grid_seconds": 15.589388847351074,
+  "BA_ref": 0.8583144748796941,
+  "ambiguous_step_fraction": 0.3312,
+  "BA_ref_ambiguous": 0.805165671648357,
+  "model": "UNGM, v~N(0,1), w~N(0,1), x0~N(0,5)"
+}

@@ -1,0 +1,38 @@
+{
+  "task": "dw1d",
+  "model": {
+    "a": 3.0,
+    "V": 0.06,
+    "dt": 1.0,
+    "sigma_z": 0.05,
+    "d": 2.0,
+    "n": 1,
+    "sigma_x": 0.12,
+    "z0_mean": 0.0,
+    "z0_std": 1.0,
+    "dz": 1,
+    "tilt": 0.0,
+    "occlusions": []
+  },
+  "T": 200,
+  "bins": [
+    [
+      30,
+      80
+    ],
+    [
+      80,
+      140
+    ],
+    [
+      140,
+      170
+    ]
+  ],
+  "per_bin": 100,
+  "n_simulated": 2800,
+  "data_seed": 0,
+  "seconds": 53.98625421524048,
+  "dd_definition": "first t with |P(z>=0)-P(z<0)| > 0.8 under exact grid filter (original code)",
+  "dd_correct09_agreement": 1.0
+}

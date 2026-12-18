@@ -1,0 +1,20 @@
+{
+  "D": 4,
+  "J": 0.004,
+  "N_ref": 10000,
+  "n_simulated": 1200,
+  "per_bin": 100,
+  "bins": [
+    [
+      30,
+      110
+    ],
+    [
+      110,
+      170
+    ]
+  ],
+  "neighbour_sign_agreement_final": 0.6475,
+  "seconds": 950.2253837585449,
+  "dd_definition": "first t with reference BPF mass on the true sign pattern > 0.9"
+}
